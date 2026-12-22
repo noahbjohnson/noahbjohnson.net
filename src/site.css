@@ -1,0 +1,189 @@
+/* Page layout on top of @sweepframe/css. Colors and spacing come from its tokens. */
+:root {
+  --page-margin: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+body {
+  margin: 0;
+  padding: var(--page-margin);
+}
+
+.site-frame {
+  min-block-size: calc(100dvh - 2 * var(--page-margin));
+}
+
+/* With room to spare the content scrolls inside the frame; otherwise the whole page scrolls. */
+@media screen and (width >= 40rem) and (height >= 32rem) {
+  .site-frame {
+    block-size: calc(100dvh - 2 * var(--page-margin));
+    min-block-size: 0;
+  }
+}
+
+/*
+ * Hide the prerendered page until the frame's script draws it, to avoid a flash of unframed
+ * content. The animation ends by itself, so the content still appears if the script never runs.
+ */
+.site-frame:not(:defined) {
+  animation: await-frame 1.5s;
+}
+
+@keyframes await-frame {
+  from,
+  to {
+    visibility: hidden;
+  }
+}
+
+.content {
+  max-inline-size: 60rem;
+}
+
+/* Running text reads better in a regular-width face; headings and controls keep Antonio. */
+.content :is(p, li) {
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+.content :is(h2, h3, h4) {
+  margin: 0;
+  font-weight: inherit;
+  letter-spacing: var(--sf-font-tracking);
+}
+
+.content a:not([class]) {
+  color: inherit;
+}
+
+.content a:not([class]):focus-visible {
+  outline: 2px solid var(--sf-color-focus);
+  outline-offset: 2px;
+}
+
+.content .meta {
+  margin: 0.25rem 0 0;
+  color: var(--sf-color-neutral);
+  font-size: 0.9rem;
+}
+
+.intro {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.headshot {
+  flex: none;
+  border-radius: 50%;
+}
+
+.content .subtitle {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sf-segment-gap);
+  margin-block-start: 1rem;
+}
+
+.contact .sf-pill {
+  text-transform: none;
+}
+
+.section {
+  margin-block-start: 2.5rem;
+  scroll-margin-block-start: 1rem;
+}
+
+.section > h2 {
+  margin-block-end: 0.75rem;
+  color: var(--sf-color-primary);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.section > p {
+  margin: 0;
+}
+
+.card {
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-inline-start: 0.75rem solid var(--sf-color-secondary);
+}
+
+.card + .card {
+  margin-block-start: 2rem;
+}
+
+.card h3 {
+  color: var(--sf-color-secondary);
+  font-size: 1.4rem;
+}
+
+.card > p:not(.meta) {
+  margin: 0.5rem 0 0;
+}
+
+.role {
+  margin-block-start: 1.25rem;
+}
+
+.role h4 {
+  color: var(--sf-color-tertiary);
+  font-size: 1.15rem;
+}
+
+.role ul {
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.role li + li {
+  margin-block-start: 0.4rem;
+}
+
+.role li::marker {
+  color: var(--sf-color-tertiary);
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.skills ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width < 40rem) {
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* On paper: dark text, and no navigation or scrolling. */
+@media print {
+  .site-frame {
+    color: #000;
+  }
+
+  .site-frame .meta {
+    color: #444;
+  }
+
+  .site-frame > .sf-block {
+    display: none;
+  }
+
+  .site-frame::part(content) {
+    overflow: visible;
+  }
+}
