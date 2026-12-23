@@ -6,8 +6,8 @@ import { SkillsConsole } from '../SkillsConsole';
 const sections = [
   { id: 'summary', label: 'Summary', role: 'sf-role-tertiary' },
   { id: 'experience', label: 'Experience', role: 'sf-role-secondary' },
-  { id: 'open-source', label: 'Open Source', role: 'sf-role-primary' },
   { id: 'skills', label: 'Skills', role: 'sf-role-accent' },
+  { id: 'open-source', label: 'Open Source', role: 'sf-role-primary' },
   { id: 'education', label: 'Education', role: 'sf-role-tertiary' },
 ];
 
@@ -71,6 +71,10 @@ export function About() {
         </SfTabs>
       </Section>
 
+      <Section id="skills" title="Skills">
+        <SkillsConsole />
+      </Section>
+
       <Section id="open-source" title="Open Source">
         <article className="card">
           <h3>
@@ -83,10 +87,6 @@ export function About() {
             Apache 2.0.
           </p>
         </article>
-      </Section>
-
-      <Section id="skills" title="Skills">
-        <SkillsConsole />
       </Section>
 
       <Section id="education" title="Education">
