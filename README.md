@@ -17,8 +17,9 @@ Requires Node 22.12 or later.
 2. `npm start` for a local dev server, or `npm run build` to build into `./dist` and `npm run preview` to serve that build
 
 ## Deploy
-Cloudflare Pages builds and serves the site. Its settings are:
+Cloudflare Workers Builds deploys the site as a static-assets Worker, configured in `wrangler.jsonc`. Its settings are:
 
 - Build command: `npm run build`
-- Build output directory: `dist`
+- Deploy command, for `master`: `npx wrangler deploy`
+- Preview command, for other branches: `npx wrangler preview`
 - Node version: read from `.nvmrc`
