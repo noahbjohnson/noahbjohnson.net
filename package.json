@@ -1,22 +1,33 @@
 {
   "name": "noah-site",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "dependencies": {
-    "astro": "^5.15.9"
-  },
-  "devDependencies": {
-    "gh-pages": "^6.1.1"
+  "engines": {
+    "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "astro dev --host",
-    "start": "astro dev --host",
-    "build": "astro build",
-    "preview": "astro preview --host",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -r git@github.com:noahbjohnson/noahbjohnson.github.io.git -b master -d build --dotfiles"
+    "dev": "vite --host",
+    "start": "vite --host",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview --host"
   },
-  "homepage": "https://noahbjohnson.net"
+  "homepage": "https://noahbjohnson.net",
+  "dependencies": {
+    "@fontsource/antonio": "^5.3.1",
+    "@sweepframe/css": "^0.5.0",
+    "@sweepframe/react": "^0.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "wrangler": "^4.177.0"
+  }
 }

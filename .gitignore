@@ -9,7 +9,9 @@
 /coverage
 
 # production
-/build
+/dist
+/dist-ssr
+/.wrangler
 
 # misc
 .DS_Store

@@ -1,0 +1,15 @@
+// noahbjohnson.net: a static-assets-only Worker. Cloudflare's Git integration builds with
+// `npm run build`, deploys master with `wrangler deploy`, and deploys other branches with
+// `wrangler preview`, which needs the `previews` block (empty: it inherits everything above).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "noahbjohnson-net",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./dist",
+    // Unknown URLs get 404.html, which sends visitors to the homepage.
+    "not_found_handling": "404-page"
+  },
+  "previews": {}
+}
