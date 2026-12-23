@@ -1,6 +1,7 @@
-import { SfPanel, SfTab, SfTabPanel, SfTabs } from '@sweepframe/react';
+import { SfTab, SfTabPanel, SfTabs } from '@sweepframe/react';
 import { ExternalLink, Section } from '../components';
-import { employers, skillGroups, summary } from '../resume';
+import { employers, summary } from '../resume';
+import { SkillsConsole } from '../SkillsConsole';
 
 const sections = [
   { id: 'summary', label: 'Summary', role: 'sf-role-tertiary' },
@@ -85,17 +86,7 @@ export function About() {
       </Section>
 
       <Section id="skills" title="Skills">
-        <div className="skills">
-          {skillGroups.map((group) => (
-            <SfPanel key={group.name} heading={group.name}>
-              <ul>
-                {group.skills.map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
-            </SfPanel>
-          ))}
-        </div>
+        <SkillsConsole />
       </Section>
 
       <Section id="education" title="Education">

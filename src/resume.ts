@@ -11,11 +11,6 @@ export interface Employer {
   roles: Role[];
 }
 
-export interface SkillGroup {
-  name: string;
-  skills: string[];
-}
-
 export const summary =
   "Engineering lead and hands-on systems architect. At FORM I built much of the image recognition platform as an engineer and now lead it; it serves hundreds of the world's top brands and costs about half what it did when I joined. I grow engineers by giving them ownership of whole systems and guarding the focus that takes. I ship code through agentic engineering, and I created the harness and practices that made it the default across my team.";
 
@@ -84,7 +79,7 @@ export const employers: Employer[] = [
   },
 ];
 
-export const skillGroups: SkillGroup[] = [
+export const skillGroups = [
   {
     name: 'Leadership',
     skills: [
@@ -122,5 +117,105 @@ export const skillGroups: SkillGroup[] = [
       'OpenSearch',
       'Apache Kafka',
     ],
+  },
+] as const;
+
+export type Skill = (typeof skillGroups)[number]['skills'][number];
+
+export interface WorkItem {
+  text: string;
+  source: string;
+  skills: Skill[];
+}
+
+/**
+ * Work behind the skills, newest first, shown by the skills console on the About page.
+ * A skill named here becomes a button; one with no work listed shows as plain text.
+ */
+export const workItems: WorkItem[] = [
+  {
+    text: 'Lead the team that owns the image recognition platform, ~25M images a month',
+    source: 'FORM',
+    skills: ['Engineering management', 'Technical leadership'],
+  },
+  {
+    text: 'Moved image recognition orchestration to Temporal, halving processing latency',
+    source: 'FORM',
+    skills: ['Temporal', 'Technical leadership', 'Distributed systems and solution architecture'],
+  },
+  {
+    text: "Brought Trax's image recognition into our pipeline through the merger, across business units",
+    source: 'FORM',
+    skills: ['Cross-functional leadership', 'API design', 'Distributed systems and solution architecture'],
+  },
+  {
+    text: "Built the team's workspace of specialist agents, skills and shared practices",
+    source: 'FORM',
+    skills: ['AI agents and agentic engineering', 'Technical leadership'],
+  },
+  {
+    text: 'Shipped a planogram ingestion and product-matching tool, full stack',
+    source: 'FORM',
+    skills: ['Full-stack development'],
+  },
+  {
+    text: 'Doubled the team from 3 to 6 and manage 6 direct reports',
+    source: 'FORM',
+    skills: ['Engineering management', 'People development'],
+  },
+  {
+    text: 'Architected IRaaS, an external image recognition API built for 100x traffic bursts',
+    source: 'FORM',
+    skills: ['API design', 'Google Cloud Platform', 'Distributed systems and solution architecture'],
+  },
+  {
+    text: 'Commanded most production incidents; unified GCP monitoring and PagerDuty alerting',
+    source: 'FORM',
+    skills: ['Incident command', 'Observability', 'Google Cloud Platform'],
+  },
+  {
+    text: 'Championed company-wide Go standards; mentored and onboarded engineers',
+    source: 'FORM',
+    skills: ['Go', 'People development', 'Technical leadership'],
+  },
+  {
+    text: 'Moved a homegrown orchestrator to Google Cloud Workflows with zero downtime',
+    source: 'FORM',
+    skills: ['Google Cloud Platform', 'Distributed systems and solution architecture'],
+  },
+  {
+    text: 'Wrote the data validation framework that verified parity between two pipelines',
+    source: 'FORM',
+    skills: ['Python'],
+  },
+  {
+    text: 'Migrated PhotoWorks from NoSQL to Postgres with zero data loss and zero downtime',
+    source: 'FORM',
+    skills: ['PostgreSQL', 'SQL'],
+  },
+  {
+    text: 'Built Google Cloud support into a cloud governance product from scratch',
+    source: 'Kion',
+    skills: ['Google Cloud Platform'],
+  },
+  {
+    text: 'Shipped full-stack features in Go and Angular',
+    source: 'Kion',
+    skills: ['Go', 'Full-stack development'],
+  },
+  {
+    text: 'Created Genealogix, an open standard and Go CLI for genealogy archives',
+    source: 'Open source',
+    skills: ['Go'],
+  },
+  {
+    text: 'Created Sweepframe, a library of web components with React bindings',
+    source: 'Open source',
+    skills: ['TypeScript', 'JavaScript', 'React'],
+  },
+  {
+    text: 'Built this site',
+    source: 'Open source',
+    skills: ['TypeScript', 'React'],
   },
 ];

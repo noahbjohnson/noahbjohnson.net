@@ -5,7 +5,7 @@ Source for <https://noahbjohnson.net>: a personal site built with [React](https:
 ## Layout
 - `src/routes.ts`: the list of pages; adding one here puts it in the navigation and the build
 - `src/pages/`: the pages themselves (`Home.tsx`, `About.tsx`)
-- `src/resume.ts`: summary, experience and skills content for the About page
+- `src/resume.ts`: summary, experience, skills and the work behind each skill, for the About page
 - `src/App.tsx`: the frame and navigation around every page
 - `src/site.css`: page layout on top of Sweepframe's tokens
 - `index.html`: head, SEO and link preview tags

@@ -181,17 +181,154 @@ body {
   flex-basis: 9.5rem;
 }
 
-.skills {
+/* The skills console: banks of keys beside a log of the work behind the selected one. */
+.console {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 1.5rem;
   align-items: start;
 }
 
-.skills ul {
-  margin: 0;
+.bank + .bank {
+  margin-block-start: 1.25rem;
+}
+
+.bank h3 {
+  margin-block-end: 0.5rem;
+  color: var(--key-color);
+  font-size: 1.15rem;
+  text-transform: uppercase;
+}
+
+.bank--leadership {
+  --key-color: var(--sf-color-secondary);
+}
+
+.bank--engineering {
+  --key-color: var(--sf-color-accent);
+}
+
+.bank--stack {
+  --key-color: var(--sf-color-tertiary);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sf-segment-gap);
+}
+
+/* Unlit keys are outlines, related ones fill in, and the selected one also gets a ring. */
+.keys .sf-pill {
+  --sf-pill-justify: center;
+
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--key-color);
+  color: var(--key-color);
+  text-transform: none;
+  transition:
+    background-color var(--sf-motion-duration-fast),
+    color var(--sf-motion-duration-fast);
+}
+
+.keys .sf-pill:hover {
+  background: color-mix(in srgb, var(--key-color) 25%, transparent);
+}
+
+.keys .sf-pill[data-related] {
+  background: var(--key-color);
+  color: var(--sf-color-surface);
+}
+
+.keys .sf-pill[aria-pressed="true"] {
+  background: var(--sf-color-primary);
+  box-shadow:
+    inset 0 0 0 2px var(--sf-color-primary),
+    inset 0 0 0 4px var(--sf-color-surface);
+  color: var(--sf-color-on-primary);
+}
+
+.content .bank__also {
+  margin: 0.5rem 0 0;
+  color: var(--sf-color-neutral);
+  font-size: 0.9rem;
+}
+
+/* Every log shares one grid cell, so the console keeps its height as the selection changes. */
+.logs {
+  display: grid;
+}
+
+.log {
+  grid-area: 1 / 1;
+}
+
+.log:not([data-active]) {
+  visibility: hidden;
+}
+
+.log h3 {
+  color: var(--sf-color-primary);
+  font-size: 1.3rem;
+}
+
+.log ol {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+.log li {
+  line-height: 1.4;
+}
+
+.log__source {
+  display: block;
+  color: var(--sf-color-secondary);
+  font-family: var(--sf-font-family);
+  font-size: 0.85rem;
+  letter-spacing: var(--sf-font-tracking);
+  text-transform: uppercase;
+}
+
+/* Entries light up one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .log[data-active] li {
+    animation: log-entry 0.25s ease-out backwards;
+    animation-delay: calc(var(--entry) * 70ms);
+  }
+}
+
+@keyframes log-entry {
+  from {
+    opacity: 0;
+    translate: -0.75rem 0;
+  }
+}
+
+/* Stacked, the log opens under the bank whose key was pressed, at its own height. */
+@media (width < 56rem) {
+  .console {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .banks {
+    display: contents;
+  }
+
+  .bank + .bank {
+    margin-block-start: 0;
+  }
+
+  .console__log {
+    scroll-margin-block: 1rem;
+  }
+
+  .log:not([data-active]) {
+    display: none;
+  }
 }
 
 @media (width < 40rem) {
@@ -224,6 +361,18 @@ body {
 
   sf-tab-panel + sf-tab-panel {
     margin-block-start: 1.5rem;
+  }
+
+  /* The keys say what the skills are; the log only repeats the experience above. */
+  .console__log {
+    display: none;
+  }
+
+  .keys .sf-pill,
+  .keys .sf-pill:is([data-related], [aria-pressed="true"]) {
+    background: none;
+    box-shadow: none;
+    color: #000;
   }
 
   details::details-content {
