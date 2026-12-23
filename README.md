@@ -13,7 +13,7 @@ Source for <https://noahbjohnson.net>: a personal site built with [React](https:
 - `public/`: static files (avatar, favicon, link preview image, `resume/resume.pdf`, and `404.html`, which sends old or unknown URLs back to the homepage)
 
 ## Develop
-Requires Node 22.12 or later.
+Requires Node 26 or later.
 
 1. `npm ci`
 2. `npm start` for a local dev server, or `npm run build` to build into `./dist` and `npm run preview` to serve that build
