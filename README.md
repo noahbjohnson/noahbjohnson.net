@@ -8,7 +8,7 @@ Source for <https://noahbjohnson.net>: a single-page resume built with [React](h
 - `src/site.css`: page layout on top of Sweepframe's tokens
 - `index.html`: head, SEO and link preview tags
 - `scripts/prerender.mjs`: writes the rendered page into the built HTML, so the content is there without JavaScript
-- `public/`: static files (avatar, favicon, link preview image, `resume/resume.pdf`, CNAME, and `404.html`, which sends old or unknown URLs back to the homepage)
+- `public/`: static files (avatar, favicon, link preview image, `resume/resume.pdf`, and `404.html`, which sends old or unknown URLs back to the homepage)
 
 ## Develop
 Requires Node 22.12 or later.
@@ -17,9 +17,8 @@ Requires Node 22.12 or later.
 2. `npm start` for a local dev server, or `npm run build` to build into `./dist` and `npm run preview` to serve that build
 
 ## Deploy
-`npm run deploy` builds the site and pushes `./dist` (dotfiles included, so `.nojekyll` ships) to the `master` branch of
-[noahbjohnson.github.io](https://github.com/noahbjohnson/noahbjohnson.github.io), which GitHub Pages serves at noahbjohnson.net.
+Cloudflare Pages builds and serves the site. Its settings are:
 
-### Moving to Cloudflare Pages
-Use `npm run build` as the build command and `dist` as the output directory; `.nvmrc` sets the Node version. After the
-move, `public/CNAME`, `public/.nojekyll`, the `deploy` scripts and the `gh-pages` dependency can go.
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Node version: read from `.nvmrc`

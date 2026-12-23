@@ -12,9 +12,7 @@
     "start": "vite --host",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview --host",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -r git@github.com:noahbjohnson/noahbjohnson.github.io.git -b master -d dist --dotfiles"
+    "preview": "vite preview --host"
   },
   "homepage": "https://noahbjohnson.net",
   "dependencies": {
@@ -28,7 +26,6 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "gh-pages": "^6.3.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
   }
