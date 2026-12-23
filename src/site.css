@@ -82,15 +82,40 @@ body {
   font-size: 1.15rem;
 }
 
-.contact {
+.content .bio {
+  margin: 0.5rem 0 0;
+}
+
+.pills,
+.subnav {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sf-segment-gap);
+}
+
+.intro .pills {
   margin-block-start: 1rem;
 }
 
-.contact .sf-pill {
+.pills .sf-pill {
   text-transform: none;
+}
+
+.stats {
+  /* Bigger figures and a slower count than the controls and motion elsewhere. */
+  --sf-control-height: 3rem;
+  --sf-motion-duration-base: 1s;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1.5rem;
 }
 
 .section {
@@ -114,10 +139,6 @@ body {
   border-inline-start: 0.75rem solid var(--sf-color-secondary);
 }
 
-.card + .card {
-  margin-block-start: 2rem;
-}
-
 .card h3 {
   color: var(--sf-color-secondary);
   font-size: 1.4rem;
@@ -127,26 +148,37 @@ body {
   margin: 0.5rem 0 0;
 }
 
-.role {
-  margin-block-start: 1.25rem;
-}
-
-.role h4 {
-  color: var(--sf-color-tertiary);
-  font-size: 1.15rem;
-}
-
-.role ul {
-  margin: 0.5rem 0 0;
+.card ul {
+  margin: 0.75rem 0 0;
   padding-inline-start: 1.25rem;
 }
 
-.role li + li {
+.card li + li {
   margin-block-start: 0.4rem;
 }
 
-.role li::marker {
+.card li::marker {
   color: var(--sf-color-tertiary);
+}
+
+.card summary {
+  inline-size: fit-content;
+  margin-block-start: 0.5rem;
+  padding-block: 0.4rem;
+  color: var(--sf-color-tertiary);
+  letter-spacing: var(--sf-font-tracking);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.card summary:focus-visible {
+  outline: 2px solid var(--sf-color-focus);
+  outline-offset: 2px;
+}
+
+/* Wide enough that the role tabs pair up on a phone. */
+.content sf-tab {
+  flex-basis: 9.5rem;
 }
 
 .skills {
@@ -179,8 +211,24 @@ body {
     color: #444;
   }
 
-  .site-frame > .sf-block {
+  .site-frame > .sf-block,
+  .subnav,
+  sf-tab {
     display: none;
+  }
+
+  /* Print every role in full, not only the open tab. */
+  sf-tab-panel[hidden] {
+    display: block;
+  }
+
+  sf-tab-panel + sf-tab-panel {
+    margin-block-start: 1.5rem;
+  }
+
+  details::details-content {
+    content-visibility: visible;
+    block-size: auto;
   }
 
   .site-frame::part(content) {

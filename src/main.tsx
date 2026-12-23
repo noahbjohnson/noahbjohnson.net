@@ -4,11 +4,12 @@ import './site.css';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App';
+import { findRoute } from './routes';
 
 const root = document.getElementById('root')!;
 const app = (
   <StrictMode>
-    <App />
+    <App route={findRoute(location.pathname)} />
   </StrictMode>
 );
 
