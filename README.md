@@ -1,13 +1,15 @@
 # Noah B Johnson personal site
 
-Source for <https://noahbjohnson.net>: a single-page resume built with [React](https://react.dev), [Vite](https://vite.dev) and [Sweepframe](https://sweepframe.dev).
+Source for <https://noahbjohnson.net>: a personal site built with [React](https://react.dev), [Vite](https://vite.dev) and [Sweepframe](https://sweepframe.dev).
 
 ## Layout
-- `src/resume.ts`: summary, experience and skills content
-- `src/App.tsx`: the page, including the intro, open source and education sections
+- `src/routes.ts`: the list of pages; adding one here puts it in the navigation and the build
+- `src/pages/`: the pages themselves (`Home.tsx`, `About.tsx`)
+- `src/resume.ts`: summary, experience, skills and the work behind each skill, for the About page
+- `src/App.tsx`: the frame and navigation around every page
 - `src/site.css`: page layout on top of Sweepframe's tokens
 - `index.html`: head, SEO and link preview tags
-- `scripts/prerender.mjs`: writes the rendered page into the built HTML, so the content is there without JavaScript
+- `scripts/prerender.mjs`: writes each rendered page and its head tags into the built HTML, so the content is there without JavaScript
 - `public/`: static files (avatar, favicon, link preview image, `resume/resume.pdf`, and `404.html`, which sends old or unknown URLs back to the homepage)
 
 ## Develop
@@ -23,3 +25,5 @@ Cloudflare Workers Builds deploys the site as a static-assets Worker, configured
 - Deploy command, for `master`: `npx wrangler deploy`
 - Preview command, for other branches: `npx wrangler preview`
 - Node version: read from `.nvmrc`
+
+Builds start on push, and only while the Cloudflare GitHub app has access to this repository.
