@@ -25,3 +25,5 @@ Cloudflare Workers Builds deploys the site as a static-assets Worker, configured
 - Deploy command, for `master`: `npx wrangler deploy`
 - Preview command, for other branches: `npx wrangler preview`
 - Node version: read from `.nvmrc`
+
+Builds start on push, and only while the Cloudflare GitHub app has access to this repository.
