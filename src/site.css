@@ -11,7 +11,6 @@ body {
 /* Both regions of the home page are as tall as what is in them. */
 .sf-split {
   grid-template-rows: auto auto;
-  min-block-size: 0;
 }
 
 /* The frame's own color; the headings inside keep the theme's. */
@@ -19,7 +18,8 @@ body {
   --sf-color-primary: var(--sf-color-secondary);
 }
 
-.full-height {
+.window {
+  display: grid;
   min-block-size: calc(100dvh - 2 * var(--page-margin));
 }
 
@@ -36,6 +36,61 @@ body {
 @container sf-frame (inline-size >= 36rem) {
   nav.sf-frame__sidebar > a {
     flex: 0 0 5rem;
+  }
+}
+
+/*
+ * The frame keeps the height of the window, and the content scrolls inside it. On a phone,
+ * or in a very short window, that would leave a sliver to read, so there the page scrolls
+ * as a whole.
+ */
+@media screen and (width >= 40rem) and (height >= 38rem) {
+  .window {
+    block-size: calc(100dvh - 2 * var(--page-margin));
+    min-block-size: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .window.sf-split {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .scroll-frame,
+  .scroll-frame > .sf-frame__layout {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .scroll-frame .sf-frame__sidebar {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  /* The margins keep scrolled text clear of the thin rules beside the bars. */
+  .scroll-frame .sf-frame__content {
+    position: relative;
+    min-block-size: 0;
+    margin-block: 1.25rem;
+    padding-block: 0.9rem;
+    overflow: auto;
+    scrollbar-color: var(--sf-color-secondary) transparent;
+  }
+}
+
+.scroll-frame .sf-frame__content:focus-visible {
+  outline: 2px solid var(--sf-color-focus);
+  outline-offset: -2px;
+}
+
+/* A short laptop window: a slimmer header leaves more room below. */
+@media screen and (width >= 40rem) and (height < 50rem) {
+  nav.sf-frame__sidebar > a {
+    flex-basis: 3.25rem;
+  }
+
+  .record img {
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
   }
 }
 

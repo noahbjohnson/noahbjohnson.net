@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { type Route, routes } from './routes';
+import { useScrollKeys } from './useScrollKeys';
 
 /*
  * The frames are Sweepframe's CSS classes on plain HTML, so the prerendered page is drawn
@@ -34,33 +35,53 @@ function Bar({ position, heading }: { position: 'header' | 'footer'; heading?: s
   );
 }
 
-/** One framed region: a side arm, header and footer bars, and the content between them. */
-export function Frame({
-  heading,
-  sidebar,
-  className,
-  children,
-}: {
+function Layout({ heading, sidebar, children }: { heading?: string; sidebar?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="sf-frame__layout">
+      <div className="sf-frame__elbow sf-frame__elbow--top" />
+      <Bar position="header" heading={heading} />
+      {sidebar ?? (
+        <div className="sf-frame__sidebar" aria-hidden="true">
+          <span className="sf-block sf-frame__spacer sf-role-muted" />
+        </div>
+      )}
+      {children}
+      <div className="sf-frame__elbow sf-frame__elbow--bottom" />
+      <Bar position="footer" />
+    </div>
+  );
+}
+
+interface FrameProps {
   heading?: string;
   /** The side arm. Without one it is a plain block of color. */
   sidebar?: ReactNode;
-  className?: string;
   children: ReactNode;
-}) {
+}
+
+/** One framed region: a side arm, header and footer bars, and the content between them. */
+export function Frame({ className, children, ...layout }: FrameProps & { className?: string }) {
   return (
     <div className={['sf-frame', className].filter(Boolean).join(' ')}>
-      <div className="sf-frame__layout">
-        <div className="sf-frame__elbow sf-frame__elbow--top" />
-        <Bar position="header" heading={heading} />
-        {sidebar ?? (
-          <div className="sf-frame__sidebar" aria-hidden="true">
-            <span className="sf-block sf-frame__spacer sf-role-muted" />
-          </div>
-        )}
+      <Layout {...layout}>
         <div className="sf-frame__content">{children}</div>
-        <div className="sf-frame__elbow sf-frame__elbow--bottom" />
-        <Bar position="footer" />
-      </div>
+      </Layout>
+    </div>
+  );
+}
+
+/** A frame that takes the height left in the window and scrolls its content inside. */
+export function ScrollFrame({ label, children, ...layout }: FrameProps & { label: string }) {
+  const content = useRef<HTMLDivElement>(null);
+  useScrollKeys(content);
+  return (
+    <div className="sf-frame scroll-frame">
+      <Layout {...layout}>
+        {/* Focusable, so it can be scrolled from the keyboard. */}
+        <div className="sf-frame__content" ref={content} role="region" aria-label={label} tabIndex={0}>
+          {children}
+        </div>
+      </Layout>
     </div>
   );
 }

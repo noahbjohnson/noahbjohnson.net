@@ -1,4 +1,4 @@
-import { ExternalLink, Frame, SiteNav } from '../Frame';
+import { ExternalLink, Frame, ScrollFrame, SiteNav } from '../Frame';
 
 const stories = [
   {
@@ -64,12 +64,12 @@ function Intro() {
 
 export function Home() {
   return (
-    <div className="sf-split">
+    <div className="sf-split window">
       <Frame className="upper" heading="Noah B. Johnson" sidebar={<SiteNav current="/" />}>
         <Intro />
       </Frame>
 
-      <Frame>
+      <ScrollFrame label="Home">
         <section>
           <h2>At work</h2>
           <div className="sf-wall">
@@ -129,7 +129,7 @@ export function Home() {
             </ExternalLink>
           </div>
         </section>
-      </Frame>
+      </ScrollFrame>
     </div>
   );
 }
