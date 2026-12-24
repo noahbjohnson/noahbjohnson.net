@@ -77,9 +77,8 @@ export function About() {
     <Frame className="full-height" heading="About" sidebar={<SiteNav current="/about/" />}>
       <section className="prose">
         <p>
-          I like owning a whole problem, and I run my team the same way. At FORM, engineers get entire systems instead
-          of a stack of tickets, and new people ship to production within their first two weeks. I still build alongside
-          them.
+          I care about systems that are easy to run and engineers who own what they build. New people on my team are in
+          production within two weeks.
         </p>
         <p>Outside work I'm into genealogy and Star Trek, which explains both of my side projects.</p>
         <div className="pills">
