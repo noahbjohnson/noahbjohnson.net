@@ -77,10 +77,11 @@ export function About() {
     <Frame className="full-height" heading="About" sidebar={<SiteNav current="/about/" />}>
       <section className="prose">
         <p>
-          I care about systems that are easy to run and engineers who own what they build. New people on my team are in
-          production within two weeks.
+          I care about simple designs, code the next person can follow, and leaving a system easier to run than I found
+          it. I work with smart people, and my job is to clear the blockers and let them be smart. I'd rather give an
+          engineer a problem to own than a list of tickets, and stay close enough to help when it gets hard.
         </p>
-        <p>Outside work I'm into genealogy and Star Trek, which explains both of my side projects.</p>
+        <p>Away from work I'm into genealogy and Star Trek, and I've ended up writing software for both.</p>
         <div className="pills">
           <ExternalLink className="sf-pill sf-role-primary" href="/resume/resume.pdf">
             Resume (PDF)
