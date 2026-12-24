@@ -29,7 +29,7 @@ const projects = [
   {
     name: 'Sweepframe',
     image: '/sweepframe.webp',
-    text: "A UI library that borrows the look of the computer screens in Star Trek. It's CSS and web components in TypeScript, with React support.",
+    text: 'A UI library that borrows the look of the computer screens in Star Trek. It works as plain CSS or web components, with or without a framework, and has typed support for React, Vue, Svelte, Solid and Preact.',
     website: 'https://sweepframe.dev',
     github: 'https://github.com/noahbjohnson/sweepframe',
   },
