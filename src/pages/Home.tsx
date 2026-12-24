@@ -8,7 +8,7 @@ const stories = [
   },
   {
     heading: 'Critical migrations with no downtime',
-    text: "Some systems can't go offline while you replace them. I led our move from a homegrown workflow orchestrator to Google Cloud Workflows, then my team swapped that for Temporal and cut processing time in half. I also moved FORM's reporting app from NoSQL to Postgres without losing any data. None of it took any downtime.",
+    text: "Some systems can't go offline while you replace them. I've led multiple workflow orchestrator swaps on our image pipeline, and the latest one cut processing time in half. I also moved FORM's reporting app from NoSQL to Postgres without losing any data. None of it took any downtime.",
     color: 'tertiary',
   },
   {
@@ -43,7 +43,8 @@ function Intro() {
           Player-coach for <span className="unbroken">high-volume</span> systems.
         </p>
         <p>
-          I'm calm in an incident, opinionated about architecture, and usually juggling ten things without dropping one.
+          I'm calm in an incident, opinionated about architecture, and comfortable juggling ten things without dropping
+          one. I'm as at home in a large multi-tenant cloud deployment as I am in an offline-first PWA.
         </p>
         <div className="pills">
           <ExternalLink className="sf-pill sf-role-primary" href="/resume/resume.pdf">
