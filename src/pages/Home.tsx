@@ -8,7 +8,7 @@ const stories = [
   },
   {
     heading: 'Critical migrations with no downtime',
-    text: "Some systems can't go offline while you replace them. I've led multiple workflow orchestrator swaps on our image pipeline, and the latest one cut processing time in half. I also moved FORM's reporting app from NoSQL to Postgres without losing any data. None of it took any downtime.",
+    text: "I've led multiple workflow orchestrator swaps on our image pipeline, and the latest one cut processing time in half. I've resharded and remapped OpenSearch indices while they were live, and moved FORM's reporting app from NoSQL to Postgres without losing any data. None of it took any downtime.",
     color: 'tertiary',
   },
   {
