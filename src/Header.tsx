@@ -55,7 +55,7 @@ export function Header({ current, open, onToggle, onNavigate }: HeaderProps) {
         ))}
       </nav>
       <button
-        className="sf-block intro-toggle"
+        className="sf-block sf-frame__toggle"
         type="button"
         aria-expanded={open}
         aria-controls="intro"
@@ -66,7 +66,7 @@ export function Header({ current, open, onToggle, onNavigate }: HeaderProps) {
     </div>
   );
   return (
-    <Frame className={open ? 'upper' : 'upper upper--collapsed'} heading="Noah B. Johnson" sidebar={sidebar}>
+    <Frame className={open ? 'upper' : 'upper sf-frame--collapsed'} heading="Noah B. Johnson" sidebar={sidebar}>
       <div id="intro">
         <Intro />
       </div>
