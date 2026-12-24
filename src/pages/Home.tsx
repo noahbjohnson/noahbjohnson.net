@@ -22,14 +22,14 @@ const projects = [
   {
     name: 'Genealogix',
     image: '/genealogix.webp',
-    text: "An open standard and Go command line tool for family history research. Your records are plain text files in Git, so you can read them anywhere and see every change. I created it and I'm the lead maintainer.",
+    text: "An open standard and Go command line tool for family history research. Your records are plain text files in Git, so you can read them anywhere and see every change.",
     website: 'https://genealogix.io',
     github: 'https://github.com/genealogix/glx',
   },
   {
     name: 'Sweepframe',
     image: '/sweepframe.webp',
-    text: "A UI library that borrows the look of the computer screens in Star Trek. It's CSS and web components in TypeScript, with React support. I made it, and this site runs on it.",
+    text: "A UI library that borrows the look of the computer screens in Star Trek. It's CSS and web components in TypeScript, with React support.",
     website: 'https://sweepframe.dev',
     github: 'https://github.com/noahbjohnson/sweepframe',
   },
