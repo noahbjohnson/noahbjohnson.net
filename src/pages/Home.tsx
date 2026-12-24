@@ -54,10 +54,6 @@ function Intro() {
           <dd>Engineering lead, FORM</dd>
           <dt>Home</dt>
           <dd>Madison, Wisconsin</dd>
-          <dt>Works in</dt>
-          <dd>Go, TypeScript, Google Cloud</dd>
-          <dt>Makes</dt>
-          <dd>Genealogix, Sweepframe</dd>
         </dl>
       </div>
     </div>
