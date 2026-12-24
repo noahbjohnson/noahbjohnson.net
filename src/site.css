@@ -8,10 +8,9 @@ body {
   padding: var(--page-margin);
 }
 
-/* Both regions of the home page are as tall as what is in them. */
+/* The shared top section over the page, each as tall as what is in it. */
 .sf-split {
   grid-template-rows: auto auto;
-  min-block-size: 0;
 }
 
 /* The frame's own color; the headings inside keep the theme's. */
@@ -19,7 +18,8 @@ body {
   --sf-color-primary: var(--sf-color-secondary);
 }
 
-.full-height {
+.window {
+  display: grid;
   min-block-size: calc(100dvh - 2 * var(--page-margin));
 }
 
@@ -32,16 +32,80 @@ body {
   padding-block-end: 1.5rem;
 }
 
-/* The page links stay near the top of the side arm, however tall the page gets. */
+/* Open, the page links stay near the top of the side arm and the Intro button fills the rest. */
 @container sf-frame (inline-size >= 36rem) {
-  nav.sf-frame__sidebar > a {
-    flex: 0 0 5rem;
+  .upper:not(.sf-frame--collapsed) .sf-frame__sidebar > nav > a {
+    flex: 0 0 var(--link-height, 5rem);
+  }
+
+  .upper:not(.sf-frame--collapsed) .sf-frame__toggle {
+    flex-grow: 1;
   }
 }
 
-/* Stacked, the narrow frame's thin rule would run across the page links. */
+.sf-frame__toggle {
+  background: var(--sf-color-muted);
+}
+
+/*
+ * The frame keeps the height of the window, and the content scrolls inside it. On a phone,
+ * or in a very short window, that would leave a sliver to read, so there the page scrolls
+ * as a whole.
+ */
+@media screen and (width >= 40rem) and (height >= 38rem) {
+  .window {
+    block-size: calc(100dvh - 2 * var(--page-margin));
+    min-block-size: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .window.sf-split {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .scroll-frame,
+  .scroll-frame > .sf-frame__layout {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .scroll-frame .sf-frame__sidebar {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  /* The margins keep scrolled text clear of the thin rules beside the bars. */
+  .scroll-frame .sf-frame__content {
+    position: relative;
+    min-block-size: 0;
+    margin-block: 1.25rem;
+    padding-block: 0.9rem;
+    overflow: auto;
+    scrollbar-color: var(--sf-color-secondary) transparent;
+  }
+}
+
+.scroll-frame .sf-frame__content:focus-visible {
+  outline: 2px solid var(--sf-color-focus);
+  outline-offset: -2px;
+}
+
+/* A short laptop window: a slimmer header leaves more room below. */
+@media screen and (width >= 40rem) and (height < 50rem) {
+  .upper {
+    --link-height: 3.25rem;
+  }
+
+  .record img {
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+  }
+}
+
+/* Stacked, the narrow frame's thin rules would run across the page links. */
 @container sf-frame (inline-size < 36rem) {
-  .sf-frame__header:has(+ nav)::after {
+  .upper .sf-frame__header::after,
+  .sf-frame--collapsed .sf-frame__footer::before {
     display: none;
   }
 }
@@ -176,20 +240,73 @@ a:not([class]):focus-visible {
   padding-block: 0.25rem;
 }
 
+/* The jobs, as Sweepframe tabs. Each tab is a large start year over a short label. */
+.job-tab {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.35rem;
+  text-align: end;
+}
+
+.job-tab__year {
+  font-size: 1.9rem;
+}
+
 .jobs {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 1.6rem 2.1rem;
-  align-items: start;
+  gap: 1.75rem var(--sf-segment-gap);
 }
 
-.jobs__list {
+/*
+ * Before the tabs' script runs, hold the layout it will draw: a row of four with the first
+ * job open. Without scripts every job shows instead, below.
+ */
+.jobs:not(:defined) {
   display: grid;
-  gap: 1.6rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.jobs article {
-  scroll-margin-block-start: 1rem;
+.jobs sf-tab:not(:defined) {
+  padding: 0.25rem 0.4rem;
+  background: var(--sf-color-tertiary);
+  color: var(--sf-color-on-tertiary);
+  font-size: 0.75rem;
+  letter-spacing: var(--sf-font-tracking);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.jobs sf-tab:not(:defined):first-of-type {
+  border-inline-start: calc(var(--sf-segment-gap) * 2) solid var(--sf-color-surface);
+  background: var(--sf-color-primary);
+}
+
+.jobs sf-tab-panel:not(:defined) {
+  display: block;
+  grid-column: 1 / -1;
+}
+
+@media screen and (scripting: enabled) and (width >= 40rem) {
+  .jobs sf-tab-panel:not(:defined, :first-of-type) {
+    display: none;
+  }
+}
+
+/* No tabs on a phone, on paper or without scripts: every job, one after another. */
+@media print, (scripting: none), (width < 40rem) {
+  .jobs::part(tablist),
+  .jobs sf-tab {
+    display: none;
+  }
+
+  .jobs,
+  .jobs sf-tab-panel,
+  .jobs sf-tab-panel[hidden] {
+    display: block;
+  }
+
+  .jobs sf-tab-panel + sf-tab-panel {
+    margin-block-start: 1.6rem;
+  }
 }
 
 .where {
@@ -198,11 +315,11 @@ a:not([class]):focus-visible {
   font-size: 0.875rem;
 }
 
-.jobs__list ul {
+.jobs ul {
   padding-inline-start: 1.25rem;
 }
 
-.jobs__list li + li {
+.jobs li + li {
   margin-block-start: 0.4rem;
 }
 
@@ -212,8 +329,7 @@ a:not([class]):focus-visible {
 
 @media (width < 48rem) {
   .intro,
-  .projects,
-  .jobs {
+  .projects {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -231,16 +347,24 @@ a:not([class]):focus-visible {
 /* On paper: dark text, without the frame's links. */
 @media print {
   .sf-root,
-  .sf-root :is(p, li, h2, h3, dt, dd, a, .sf-keys__number) {
+  .sf-root :is(p, li, h2, h3, dt, dd, a) {
     color: #000;
   }
 
-  .sf-frame__sidebar > *,
-  .jobs nav {
+  .sf-frame__sidebar > * {
     display: none;
   }
 
-  .jobs {
-    grid-template-columns: minmax(0, 1fr);
+  /* The intro prints even when it is collapsed on screen. */
+  .sf-frame--collapsed > .sf-frame__layout,
+  .sf-frame--collapsed > .sf-frame__layout > .sf-frame__content {
+    display: block;
+  }
+}
+
+/* Without scripts the intro stays open, so its button has nothing to do. */
+@media (scripting: none) {
+  .sf-frame__toggle {
+    visibility: hidden;
   }
 }
