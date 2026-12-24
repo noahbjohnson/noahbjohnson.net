@@ -1,5 +1,5 @@
 import { SfTab, SfTabPanel, SfTabs } from '@sweepframe/react';
-import { ExternalLink, ScrollFrame, SiteNav } from '../Frame';
+import { ExternalLink } from '../Frame';
 
 interface Job {
   /** Start year and a short label, for the tab. */
@@ -74,71 +74,69 @@ const fields = [
 
 export function About() {
   return (
-    <div className="window">
-      <ScrollFrame label="About" heading="About" sidebar={<SiteNav current="/about/" />}>
-        <section className="prose">
-          <p>
-            I care about simple designs, code the next person can follow, and leaving a system easier to run than I found
-            it. I work with smart people, and my job is to clear the blockers and let them be smart. I'd rather give an
-            engineer a problem to own than a list of tickets, and stay close enough to help when it gets hard.
-          </p>
-          <div className="pills">
-            <ExternalLink className="sf-pill sf-role-primary" href="/resume/resume.pdf">
-              Resume (PDF)
-            </ExternalLink>
-            <a className="sf-pill sf-role-tertiary" href="mailto:noah@noahbjohnson.net">
-              Email me
-            </a>
-          </div>
-        </section>
+    <>
+      <section className="prose">
+        <p>
+          I care about simple designs, code the next person can follow, and leaving a system easier to run than I found
+          it. I work with smart people, and my job is to clear the blockers and let them be smart. I'd rather give an
+          engineer a problem to own than a list of tickets, and stay close enough to help when it gets hard.
+        </p>
+        <div className="pills">
+          <ExternalLink className="sf-pill sf-role-primary" href="/resume/resume.pdf">
+            Resume (PDF)
+          </ExternalLink>
+          <a className="sf-pill sf-role-tertiary" href="mailto:noah@noahbjohnson.net">
+            Email me
+          </a>
+        </div>
+      </section>
 
-        <section>
-          <h2>Where I've worked</h2>
-          {/* On a phone, on paper and without scripts, site.css drops the tabs and stacks every job. */}
-          <SfTabs className="jobs" label="Jobs" orientation="horizontal">
-            {jobs.map(({ year, label }) => (
-              <SfTab key={year}>
-                <span className="job-tab">
-                  <span className="job-tab__year">{year}</span> {label}
-                </span>
-              </SfTab>
-            ))}
-            {jobs.map(({ year, title, where, intro, points, color }) => (
-              <SfTabPanel key={year}>
-                <article className={`sf-wall__panel wall-${color}`}>
-                  <div>
-                    <h3>{title}</h3>
-                    <p className="where">{where}</p>
-                  </div>
-                  {intro && <p>{intro}</p>}
-                  <ul>
-                    {points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                </article>
-              </SfTabPanel>
-            ))}
-          </SfTabs>
-        </section>
+      <section>
+        <h2>Where I've worked</h2>
+        {/* On a phone, on paper and without scripts, site.css drops the tabs and stacks every job. */}
+        <SfTabs className="jobs" label="Jobs" orientation="horizontal">
+          {jobs.map(({ year, label }) => (
+            <SfTab key={year}>
+              <span className="job-tab">
+                <span className="job-tab__year">{year}</span> {label}
+              </span>
+            </SfTab>
+          ))}
+          {jobs.map(({ year, title, where, intro, points, color }) => (
+            <SfTabPanel key={year}>
+              <article className={`sf-wall__panel wall-${color}`}>
+                <div>
+                  <h3>{title}</h3>
+                  <p className="where">{where}</p>
+                </div>
+                {intro && <p>{intro}</p>}
+                <ul>
+                  {points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </article>
+            </SfTabPanel>
+          ))}
+        </SfTabs>
+      </section>
 
-        <section>
-          <h2>What I work with</h2>
-          <dl className="sf-fields">
-            {fields.map(([name, value]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+      <section>
+        <h2>What I work with</h2>
+        <dl className="sf-fields">
+          {fields.map(([name, value]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-        <section>
-          <h2>School</h2>
-          <p>Luther College, Data Science, Computer Science minor, 2015 to 2019</p>
-        </section>
-      </ScrollFrame>
-    </div>
+      <section>
+        <h2>School</h2>
+        <p>Luther College, Data Science, Computer Science minor, 2015 to 2019</p>
+      </section>
+    </>
   );
 }

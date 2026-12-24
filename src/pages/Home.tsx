@@ -1,4 +1,4 @@
-import { ExternalLink, Frame, ScrollFrame, SiteNav } from '../Frame';
+import { ExternalLink } from '../Frame';
 
 const stories = [
   {
@@ -35,101 +35,68 @@ const projects = [
   },
 ];
 
-function Intro() {
-  return (
-    <div className="intro">
-      <div>
-        <p className="opening">
-          Player-coach for <span className="unbroken">high-volume</span> systems and{' '}
-          <span className="unbroken">high-velocity</span> teams.
-        </p>
-        <p>
-          I build systems that have to hold up under real traffic, and I lead the team that keeps them running. I'm calm
-          in an incident, opinionated about architecture, and comfortable juggling ten things without dropping one. I'm
-          as at home in a large multi-tenant cloud deployment as I am in an offline-first PWA.
-        </p>
-      </div>
-      <div className="record">
-        <img src="/avatar.webp" alt="Illustrated portrait of Noah B. Johnson" width="104" height="104" />
-        <dl className="sf-fields">
-          <dt>Job</dt>
-          <dd>Engineering lead, FORM</dd>
-          <dt>Home</dt>
-          <dd>Madison, Wisconsin</dd>
-        </dl>
-      </div>
-    </div>
-  );
-}
-
 export function Home() {
   return (
-    <div className="sf-split window">
-      <Frame className="upper" heading="Noah B. Johnson" sidebar={<SiteNav current="/" />}>
-        <Intro />
-      </Frame>
-
-      <ScrollFrame label="Home">
-        <section>
-          <h2>At work</h2>
-          <div className="sf-wall">
-            <div className="sf-wall__bar" aria-hidden="true">
-              <span />
-              <span className="sf-role-secondary wide" />
-              <span className="sf-role-tertiary" />
-            </div>
-            <div className="sf-wall__panels">
-              {stories.map(({ heading, text, color }) => (
-                <article className={`sf-wall__panel wall-${color}`} key={heading}>
-                  <h3>{heading}</h3>
-                  <p>{text}</p>
-                </article>
-              ))}
-            </div>
-            <div className="sf-wall__bar" aria-hidden="true">
-              <span className="sf-role-tertiary" />
-              <span className="sf-role-secondary wide" />
-              <span />
-            </div>
+    <>
+      <section>
+        <h2>At work</h2>
+        <div className="sf-wall">
+          <div className="sf-wall__bar" aria-hidden="true">
+            <span />
+            <span className="sf-role-secondary wide" />
+            <span className="sf-role-tertiary" />
           </div>
-        </section>
-
-        <section>
-          <h2>Projects</h2>
-          <div className="projects">
-            {projects.map(({ name, image, text, website, github }) => (
-              <article key={name}>
-                <figure className="sf-viewport">
-                  <div className="sf-viewport__window">
-                    <img src={image} alt={`${name} website`} width="1120" height="630" loading="lazy" />
-                  </div>
-                </figure>
-                <h3>{name}</h3>
+          <div className="sf-wall__panels">
+            {stories.map(({ heading, text, color }) => (
+              <article className={`sf-wall__panel wall-${color}`} key={heading}>
+                <h3>{heading}</h3>
                 <p>{text}</p>
-                <p className="links">
-                  <ExternalLink href={website}>Website</ExternalLink> <ExternalLink href={github}>GitHub</ExternalLink>
-                </p>
               </article>
             ))}
           </div>
-        </section>
-
-        <section>
-          <h2>Say hi</h2>
-          <p>Email is the best way to reach me.</p>
-          <div className="pills">
-            <a className="sf-pill sf-role-primary address" href="mailto:noah@noahbjohnson.net">
-              noah@noahbjohnson.net
-            </a>
-            <ExternalLink className="sf-pill sf-role-tertiary" href="https://www.linkedin.com/in/noahbjohnson">
-              LinkedIn
-            </ExternalLink>
-            <ExternalLink className="sf-pill sf-role-tertiary" href="https://github.com/noahbjohnson">
-              GitHub
-            </ExternalLink>
+          <div className="sf-wall__bar" aria-hidden="true">
+            <span className="sf-role-tertiary" />
+            <span className="sf-role-secondary wide" />
+            <span />
           </div>
-        </section>
-      </ScrollFrame>
-    </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <div className="projects">
+          {projects.map(({ name, image, text, website, github }) => (
+            <article key={name}>
+              <figure className="sf-viewport">
+                <div className="sf-viewport__window">
+                  <img src={image} alt={`${name} website`} width="1120" height="630" loading="lazy" />
+                </div>
+              </figure>
+              <h3>{name}</h3>
+              <p>{text}</p>
+              <p className="links">
+                <ExternalLink href={website}>Website</ExternalLink> <ExternalLink href={github}>GitHub</ExternalLink>
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Say hi</h2>
+        <p>Email is the best way to reach me.</p>
+        <div className="pills">
+          <a className="sf-pill sf-role-primary address" href="mailto:noah@noahbjohnson.net">
+            noah@noahbjohnson.net
+          </a>
+          <ExternalLink className="sf-pill sf-role-tertiary" href="https://www.linkedin.com/in/noahbjohnson">
+            LinkedIn
+          </ExternalLink>
+          <ExternalLink className="sf-pill sf-role-tertiary" href="https://github.com/noahbjohnson">
+            GitHub
+          </ExternalLink>
+        </div>
+      </section>
+    </>
   );
 }

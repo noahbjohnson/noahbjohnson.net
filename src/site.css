@@ -8,7 +8,7 @@ body {
   padding: var(--page-margin);
 }
 
-/* Both regions of the home page are as tall as what is in them. */
+/* The shared top section over the page, each as tall as what is in it. */
 .sf-split {
   grid-template-rows: auto auto;
 }
@@ -32,10 +32,81 @@ body {
   padding-block-end: 1.5rem;
 }
 
-/* The page links stay near the top of the side arm, however tall the page gets. */
+/* The links and the intro's button share the side arm, or a row where the frame stacks. */
+.sf-frame__sidebar > nav {
+  display: contents;
+}
+
+.sf-frame__sidebar nav > a {
+  flex: 1 1 5rem;
+}
+
+.intro-toggle {
+  flex: 1 0 2.25rem;
+  gap: 0.3em;
+  border: 0;
+  background: var(--sf-color-muted);
+  color: var(--sf-color-surface);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.intro-toggle:focus-visible {
+  outline: 2px solid var(--sf-color-focus);
+  outline-offset: 2px;
+}
+
+/* A triangle that points down while the intro is open. */
+.intro-toggle::before {
+  content: "";
+  align-self: center;
+  border-block: 0.3em solid transparent;
+  border-inline-start: 0.45em solid currentcolor;
+  margin-block-start: auto;
+}
+
+.intro-toggle[aria-expanded="true"]::before {
+  rotate: 90deg;
+}
+
 @container sf-frame (inline-size >= 36rem) {
-  nav.sf-frame__sidebar > a {
+  .sf-frame__sidebar nav > a {
     flex: 0 0 5rem;
+  }
+}
+
+/*
+ * Collapsed, the intro goes and the arm's links lie in a row between the two bars. Where
+ * the frame stacks, they are in a row already.
+ */
+@media screen {
+  .upper--collapsed .sf-frame__content {
+    display: none;
+  }
+
+  @container sf-frame (inline-size >= 36rem) {
+    .upper--collapsed .sf-frame__layout {
+      grid-template-rows:
+        var(--sf-frame-top-bar) var(--sf-frame-top-leg)
+        var(--sf-frame-bottom-leg) var(--sf-frame-bottom-bar);
+      grid-template-areas:
+        "elbow-top header"
+        "elbow-top sidebar"
+        "elbow-bottom sidebar"
+        "elbow-bottom footer";
+    }
+
+    .upper--collapsed .sf-frame__sidebar {
+      flex-direction: row;
+      align-items: center;
+      padding-inline-start: calc(var(--sf-frame-inner) + var(--sf-segment-gap));
+    }
+
+    .upper--collapsed .sf-frame__sidebar > nav > a,
+    .upper--collapsed .intro-toggle {
+      flex: 0 0 9rem;
+      min-block-size: 2.25rem;
+    }
   }
 }
 
@@ -84,7 +155,7 @@ body {
 
 /* A short laptop window: a slimmer header leaves more room below. */
 @media screen and (width >= 40rem) and (height < 50rem) {
-  nav.sf-frame__sidebar > a {
+  .sf-frame__sidebar nav > a {
     flex-basis: 3.25rem;
   }
 
@@ -96,7 +167,7 @@ body {
 
 /* Stacked, the narrow frame's thin rule would run across the page links. */
 @container sf-frame (inline-size < 36rem) {
-  .sf-frame__header:has(+ nav)::after {
+  .upper .sf-frame__header::after {
     display: none;
   }
 }
@@ -344,5 +415,12 @@ a:not([class]):focus-visible {
 
   .sf-frame__sidebar > * {
     display: none;
+  }
+}
+
+/* Without scripts the intro stays open, so its button has nothing to do. */
+@media (scripting: none) {
+  .intro-toggle {
+    visibility: hidden;
   }
 }

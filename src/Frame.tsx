@@ -1,29 +1,10 @@
-import { type ReactNode, useRef } from 'react';
-import { type Route, routes } from './routes';
+import { type ReactNode, type RefObject } from 'react';
 import { useScrollKeys } from './useScrollKeys';
 
 /*
  * The frames are Sweepframe's CSS classes on plain HTML, so the prerendered page is drawn
  * in full before any script runs.
  */
-
-export function SiteNav({ current }: { current: Route['path'] }) {
-  return (
-    <nav className="sf-frame__sidebar" aria-label="Site">
-      {routes.map(({ path, label, role }) => (
-        <a
-          key={path}
-          className={`sf-block ${role}`}
-          href={path}
-          aria-current={path === current ? 'page' : undefined}
-        >
-          {label}
-        </a>
-      ))}
-      <span className="sf-block sf-frame__spacer sf-role-muted" aria-hidden="true" />
-    </nav>
-  );
-}
 
 function Bar({ position, heading }: { position: 'header' | 'footer'; heading?: string }) {
   return (
@@ -71,8 +52,12 @@ export function Frame({ className, children, ...layout }: FrameProps & { classNa
 }
 
 /** A frame that takes the height left in the window and scrolls its content inside. */
-export function ScrollFrame({ label, children, ...layout }: FrameProps & { label: string }) {
-  const content = useRef<HTMLDivElement>(null);
+export function ScrollFrame({
+  label,
+  content,
+  children,
+  ...layout
+}: FrameProps & { label: string; content: RefObject<HTMLDivElement | null> }) {
   useScrollKeys(content);
   return (
     <div className="sf-frame scroll-frame">
