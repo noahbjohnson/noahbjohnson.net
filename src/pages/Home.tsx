@@ -41,8 +41,7 @@ function Intro() {
       <div>
         <p className="opening">I lead an engineering team, and I still build a lot.</p>
         <p>
-          I'm a player-coach at FORM. I lead the team that owns the image recognition platform, and I'm still one of the
-          engineers building it. On my own time I make open source software.
+          I'm calm in an incident, opinionated about architecture, and usually juggling ten things without dropping one.
         </p>
         <div className="pills">
           <ExternalLink className="sf-pill sf-role-primary" href="/resume/resume.pdf">
