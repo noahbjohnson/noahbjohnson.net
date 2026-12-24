@@ -5,7 +5,7 @@ Source for <https://noahbjohnson.net>: a personal site built with [React](https:
 ## Layout
 - `src/routes.ts`: the list of pages; adding one here puts it in the navigation and the build
 - `src/pages/`: the pages themselves, with their text (`Home.tsx`, `About.tsx`)
-- `src/Frame.tsx`: the frame and navigation, built from Sweepframe's CSS classes
+- `src/Frame.tsx`: the frame and navigation, built from Sweepframe's CSS classes; `About.tsx` also uses its tabs element, from `@sweepframe/react`
 - `src/site.css`: page layout on top of Sweepframe's tokens
 - `index.html`: head, SEO and link preview tags
 - `scripts/prerender.mjs`: writes each rendered page and its head tags into the built HTML, so the content is there without JavaScript

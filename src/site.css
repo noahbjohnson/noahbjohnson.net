@@ -176,20 +176,73 @@ a:not([class]):focus-visible {
   padding-block: 0.25rem;
 }
 
+/* The jobs, as Sweepframe tabs. Each tab is a large start year over a short label. */
+.job-tab {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.35rem;
+  text-align: end;
+}
+
+.job-tab__year {
+  font-size: 1.9rem;
+}
+
 .jobs {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 1.6rem 2.1rem;
-  align-items: start;
+  gap: 1.75rem var(--sf-segment-gap);
 }
 
-.jobs__list {
+/*
+ * Before the tabs' script runs, hold the layout it will draw: a row of four with the first
+ * job open. Without scripts every job shows instead, below.
+ */
+.jobs:not(:defined) {
   display: grid;
-  gap: 1.6rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.jobs article {
-  scroll-margin-block-start: 1rem;
+.jobs sf-tab:not(:defined) {
+  padding: 0.25rem 0.4rem;
+  background: var(--sf-color-tertiary);
+  color: var(--sf-color-on-tertiary);
+  font-size: 0.75rem;
+  letter-spacing: var(--sf-font-tracking);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.jobs sf-tab:not(:defined):first-of-type {
+  border-inline-start: calc(var(--sf-segment-gap) * 2) solid var(--sf-color-surface);
+  background: var(--sf-color-primary);
+}
+
+.jobs sf-tab-panel:not(:defined) {
+  display: block;
+  grid-column: 1 / -1;
+}
+
+@media screen and (scripting: enabled) and (width >= 40rem) {
+  .jobs sf-tab-panel:not(:defined, :first-of-type) {
+    display: none;
+  }
+}
+
+/* No tabs on a phone, on paper or without scripts: every job, one after another. */
+@media print, (scripting: none), (width < 40rem) {
+  .jobs::part(tablist),
+  .jobs sf-tab {
+    display: none;
+  }
+
+  .jobs,
+  .jobs sf-tab-panel,
+  .jobs sf-tab-panel[hidden] {
+    display: block;
+  }
+
+  .jobs sf-tab-panel + sf-tab-panel {
+    margin-block-start: 1.6rem;
+  }
 }
 
 .where {
@@ -198,11 +251,11 @@ a:not([class]):focus-visible {
   font-size: 0.875rem;
 }
 
-.jobs__list ul {
+.jobs ul {
   padding-inline-start: 1.25rem;
 }
 
-.jobs__list li + li {
+.jobs li + li {
   margin-block-start: 0.4rem;
 }
 
@@ -212,8 +265,7 @@ a:not([class]):focus-visible {
 
 @media (width < 48rem) {
   .intro,
-  .projects,
-  .jobs {
+  .projects {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -231,16 +283,11 @@ a:not([class]):focus-visible {
 /* On paper: dark text, without the frame's links. */
 @media print {
   .sf-root,
-  .sf-root :is(p, li, h2, h3, dt, dd, a, .sf-keys__number) {
+  .sf-root :is(p, li, h2, h3, dt, dd, a) {
     color: #000;
   }
 
-  .sf-frame__sidebar > *,
-  .jobs nav {
+  .sf-frame__sidebar > * {
     display: none;
-  }
-
-  .jobs {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

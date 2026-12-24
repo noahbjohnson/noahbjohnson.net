@@ -18,6 +18,7 @@
   "dependencies": {
     "@fontsource/antonio": "^5.3.1",
     "@sweepframe/css": "^0.5.0",
+    "@sweepframe/react": "^0.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

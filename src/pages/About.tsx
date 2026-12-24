@@ -1,10 +1,10 @@
+import { SfTab, SfTabPanel, SfTabs } from '@sweepframe/react';
 import { ExternalLink, Frame, SiteNav } from '../Frame';
 
 interface Job {
-  id: string;
-  /** Start year and short name, for the numbered menu. */
+  /** Start year and a short label, for the tab. */
   year: number;
-  short: string;
+  label: string;
   title: string;
   where: string;
   intro?: string;
@@ -14,9 +14,8 @@ interface Job {
 
 const jobs: Job[] = [
   {
-    id: 'lead',
     year: 2026,
-    short: 'Lead',
+    label: 'FORM, Lead',
     title: 'Lead Software Engineer',
     where: 'FORM, April 2026 to now',
     intro: 'I lead the six engineers who own image recognition, from the public APIs through to reporting.',
@@ -28,9 +27,8 @@ const jobs: Job[] = [
     color: 'primary',
   },
   {
-    id: 'senior',
     year: 2025,
-    short: 'Senior',
+    label: 'FORM, Senior',
     title: 'Senior Software Engineer',
     where: 'FORM, April 2025 to April 2026',
     intro: "I was technical lead for the platform's architecture and roadmap.",
@@ -42,9 +40,8 @@ const jobs: Job[] = [
     color: 'secondary',
   },
   {
-    id: 'engineer',
     year: 2022,
-    short: 'Engineer',
+    label: 'FORM, Engineer',
     title: 'Software Engineer',
     where: 'FORM, August 2022 to April 2025',
     points: [
@@ -55,14 +52,13 @@ const jobs: Job[] = [
     color: 'tertiary',
   },
   {
-    id: 'kion',
     year: 2020,
-    short: 'Kion',
+    label: 'Kion, Engineer',
     title: 'GCP Software Engineer',
     where: 'Kion, September 2020 to July 2022',
     points: [
       'Built Google Cloud support for a cloud governance product from scratch, and owned it from design through customer issues.',
-      'Shipped full-stack features in Go and Angular.',
+      'Shipped full-stack features in Go.',
     ],
     color: 'accent',
   },
@@ -72,9 +68,8 @@ const fields = [
   ['Languages', 'Go, TypeScript, JavaScript, Python, SQL'],
   ['Cloud', 'Google Cloud, Terraform, PagerDuty'],
   ['Data and workflows', 'Temporal, PostgreSQL, Kafka, OpenSearch'],
-  ['Front end', 'React, Angular, web components'],
+  ['Front end', 'React, web components'],
   ['AI tooling', 'Claude Code, custom agents and skills'],
-  ['School', 'Luther College, Data Science, Computer Science minor, 2015 to 2019'],
 ];
 
 export function About() {
@@ -82,13 +77,9 @@ export function About() {
     <Frame className="full-height" heading="About" sidebar={<SiteNav current="/about/" />}>
       <section className="prose">
         <p>
-          I've been at FORM since 2022. I joined as an engineer, became technical lead for the image recognition
-          platform, and since April 2026 I've led the team that owns it. There are six engineers on the team now, up
-          from three, and I still build alongside them.
-        </p>
-        <p>
-          I'd rather hand someone a whole system to own than a stack of tickets. New people on the team ship to
-          production within their first two weeks.
+          I like owning a whole problem, and I run my team the same way. At FORM, engineers get entire systems instead
+          of a stack of tickets, and new people ship to production within their first two weeks. I still build alongside
+          them.
         </p>
         <p>Outside work I'm into genealogy and Star Trek, which explains both of my side projects.</p>
         <div className="pills">
@@ -103,22 +94,18 @@ export function About() {
 
       <section>
         <h2>Where I've worked</h2>
-        <div className="jobs">
-          <nav aria-label="Jobs">
-            <ol className="sf-keys">
-              {jobs.map(({ id, year, short, color }) => (
-                <li key={id}>
-                  <span className="sf-keys__number">{year}</span>
-                  <a className={`sf-pill sf-role-${color}`} href={`#${id}`}>
-                    {short}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <div className="jobs__list">
-            {jobs.map(({ id, title, where, intro, points, color }) => (
-              <article className={`sf-wall__panel wall-${color}`} id={id} key={id}>
+        {/* On a phone, on paper and without scripts, site.css drops the tabs and stacks every job. */}
+        <SfTabs className="jobs" label="Jobs" orientation="horizontal">
+          {jobs.map(({ year, label }) => (
+            <SfTab key={year}>
+              <span className="job-tab">
+                <span className="job-tab__year">{year}</span> {label}
+              </span>
+            </SfTab>
+          ))}
+          {jobs.map(({ year, title, where, intro, points, color }) => (
+            <SfTabPanel key={year}>
+              <article className={`sf-wall__panel wall-${color}`}>
                 <div>
                   <h3>{title}</h3>
                   <p className="where">{where}</p>
@@ -130,9 +117,9 @@ export function About() {
                   ))}
                 </ul>
               </article>
-            ))}
-          </div>
-        </div>
+            </SfTabPanel>
+          ))}
+        </SfTabs>
       </section>
 
       <section>
@@ -145,6 +132,11 @@ export function About() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section>
+        <h2>School</h2>
+        <p>Luther College, Data Science, Computer Science minor, 2015 to 2019</p>
       </section>
     </Frame>
   );
