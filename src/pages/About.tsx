@@ -81,7 +81,6 @@ export function About() {
           it. I work with smart people, and my job is to clear the blockers and let them be smart. I'd rather give an
           engineer a problem to own than a list of tickets, and stay close enough to help when it gets hard.
         </p>
-        <p>Away from work I'm into genealogy and Star Trek, and I've ended up writing software for both.</p>
         <div className="pills">
           <ExternalLink className="sf-pill sf-role-primary" href="/resume/resume.pdf">
             Resume (PDF)
