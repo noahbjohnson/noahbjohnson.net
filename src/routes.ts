@@ -7,8 +7,6 @@ export interface Route {
   path: string;
   /** Text of the link in the side arm. */
   label: string;
-  /** The heading in the frame's header bar. */
-  heading: string;
   /** The document title. */
   title: string;
   description: string;
@@ -16,6 +14,9 @@ export interface Route {
   role: string;
   Page: ComponentType;
 }
+
+const description =
+  'I lead the image recognition platform team at FORM, and I make open source tools in Go and TypeScript. Madison, Wisconsin.';
 
 /**
  * Every page of the site. Adding one here puts it in the navigation and the build.
@@ -25,19 +26,16 @@ export const routes: Route[] = [
   {
     path: '/',
     label: 'Home',
-    heading: 'Noah B. Johnson',
-    title: 'Noah B. Johnson | Engineering Lead',
-    description:
-      'Noah B. Johnson is an engineering lead and hands-on systems architect in Madison, WI, building high-performing teams and resilient, scalable platforms.',
+    title: 'Noah B. Johnson | Engineering lead',
+    description,
     role: 'sf-role-tertiary',
     Page: Home,
   },
   {
     path: '/about/',
     label: 'About',
-    heading: 'About',
     title: 'About | Noah B. Johnson',
-    description: 'Experience, open source work, skills and education of Noah B. Johnson, engineering lead at FORM.',
+    description,
     role: 'sf-role-secondary',
     Page: About,
   },
