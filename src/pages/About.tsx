@@ -22,7 +22,7 @@ const jobs: Job[] = [
     points: [
       'Led the team through the move to Temporal, which cut processing time in half.',
       "Brought Trax's image recognition into our platform when the two companies merged.",
-      'Built the agentic harness the team works in.',
+      'Grew the team from three to six, with new hires shipping to production in their first two weeks.',
     ],
     color: 'primary',
   },
@@ -58,7 +58,7 @@ const jobs: Job[] = [
     where: 'Kion, September 2020 to July 2022',
     points: [
       'Built Google Cloud support for a cloud governance product from scratch, and owned it from design through customer issues.',
-      'Shipped full-stack features in Go.',
+      'Shipped full-stack features, with Go on the back end.',
     ],
     color: 'accent',
   },
