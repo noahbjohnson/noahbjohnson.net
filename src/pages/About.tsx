@@ -23,7 +23,7 @@ const jobs: Job[] = [
     points: [
       'Led the team through the move to Temporal, which cut processing time in half.',
       "Brought Trax's image recognition into our platform when the two companies merged.",
-      'Built the shared Claude Code setup the team works in.',
+      'Built the agentic harness the team works in.',
     ],
     color: 'primary',
   },
