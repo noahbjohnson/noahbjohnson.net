@@ -69,7 +69,7 @@ export function Home() {
 
       <Frame>
         <section>
-          <h2>Things I've worked on</h2>
+          <h2>At work</h2>
           <div className="sf-wall">
             <div className="sf-wall__bar" aria-hidden="true">
               <span />
@@ -93,7 +93,7 @@ export function Home() {
         </section>
 
         <section>
-          <h2>Things I make on my own time</h2>
+          <h2>Projects</h2>
           <div className="projects">
             {projects.map(({ name, image, text, website, github }) => (
               <article key={name}>
