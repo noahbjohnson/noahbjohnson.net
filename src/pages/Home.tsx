@@ -8,11 +8,11 @@ const stories = [
   },
   {
     heading: 'Critical migrations with no downtime',
-    text: "Some systems can't go offline while you replace them. My team moved our image pipeline onto Temporal and cut processing time in half. I moved FORM's reporting app from NoSQL to Postgres without losing any data. Both happened with no downtime.",
+    text: "Some systems can't go offline while you replace them. I led our move from a homegrown workflow orchestrator to Google Cloud Workflows, then my team swapped that for Temporal and cut processing time in half. I also moved FORM's reporting app from NoSQL to Postgres without losing any data. None of it took any downtime.",
     color: 'tertiary',
   },
   {
-    heading: "Using AI to protect a team's time",
+    heading: 'High-velocity agentic engineering',
     text: "I use AI heavily to get work ready before it reaches my team, with proofs of concept, first versions and tooling. That keeps their time for the work that needs them. I also built the shared Claude Code setup we all use, and it's how the team builds by default now.",
     color: 'accent',
   },
