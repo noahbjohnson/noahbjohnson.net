@@ -40,7 +40,8 @@ function Intro() {
     <div className="intro">
       <div>
         <p className="opening">
-          Player-coach for <span className="unbroken">high-volume</span> systems.
+          Player-coach for <span className="unbroken">high-volume</span> systems and{' '}
+          <span className="unbroken">high-velocity</span> teams.
         </p>
         <p>
           I'm calm in an incident, opinionated about architecture, and comfortable juggling ten things without dropping
