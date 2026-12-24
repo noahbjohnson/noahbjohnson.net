@@ -123,6 +123,7 @@ a:not([class]):focus-visible {
   font-size: clamp(1.45rem, 3vw, 1.95rem);
   font-weight: 600;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 .record {
