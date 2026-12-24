@@ -3,7 +3,7 @@ import { ExternalLink, Frame, SiteNav } from '../Frame';
 const stories = [
   {
     heading: 'Image recognition at high volume',
-    text: "My team and I build and run FORM's image recognition pipeline, which handles about 25 million images a month. It ties ML and AI models into the business systems that depend on them, and its external API is built to take 100x traffic spikes. It also manages priority and fairness, so urgent work goes first and everyone else still gets a turn.",
+    text: "My team and I build and run FORM's image recognition pipeline, which handles about 25 million images a month. It ties ML and AI models into the business systems that depend on them, and its external API is built to take 100x traffic spikes.",
     color: 'secondary',
   },
   {
