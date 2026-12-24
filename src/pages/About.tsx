@@ -1,100 +1,151 @@
-import { SfTab, SfTabPanel, SfTabs } from '@sweepframe/react';
-import { ExternalLink, Section } from '../components';
-import { employers, summary } from '../resume';
-import { SkillsConsole } from '../SkillsConsole';
+import { ExternalLink, Frame, SiteNav } from '../Frame';
 
-const sections = [
-  { id: 'summary', label: 'Summary', role: 'sf-role-tertiary' },
-  { id: 'experience', label: 'Experience', role: 'sf-role-secondary' },
-  { id: 'skills', label: 'Skills', role: 'sf-role-accent' },
-  { id: 'open-source', label: 'Open Source', role: 'sf-role-primary' },
-  { id: 'education', label: 'Education', role: 'sf-role-tertiary' },
+interface Job {
+  id: string;
+  /** Start year and short name, for the numbered menu. */
+  year: number;
+  short: string;
+  title: string;
+  where: string;
+  intro?: string;
+  points: string[];
+  color: 'primary' | 'secondary' | 'tertiary' | 'accent';
+}
+
+const jobs: Job[] = [
+  {
+    id: 'lead',
+    year: 2026,
+    short: 'Lead',
+    title: 'Lead Software Engineer',
+    where: 'FORM, April 2026 to now',
+    intro: 'I lead the six engineers who own image recognition, from the public APIs through to reporting.',
+    points: [
+      'Led the team through the move to Temporal, which cut processing time in half.',
+      "Brought Trax's image recognition into our platform when the two companies merged.",
+      'Built the agentic harness the team works in.',
+    ],
+    color: 'primary',
+  },
+  {
+    id: 'senior',
+    year: 2025,
+    short: 'Senior',
+    title: 'Senior Software Engineer',
+    where: 'FORM, April 2025 to April 2026',
+    intro: "I was technical lead for the platform's architecture and roadmap.",
+    points: [
+      'Designed our external image recognition API and led the build.',
+      'Wrote the playbook for moving work between cloud regions. It got us through several regional problems with no downtime.',
+      'Ran the response for most production incidents.',
+    ],
+    color: 'secondary',
+  },
+  {
+    id: 'engineer',
+    year: 2022,
+    short: 'Engineer',
+    title: 'Software Engineer',
+    where: 'FORM, August 2022 to April 2025',
+    points: [
+      'Moved the reporting app from NoSQL to Postgres with no downtime and no lost data.',
+      "Cut that app's ingest and operations costs by about 90%.",
+      'Led the move from a homegrown orchestrator to Google Cloud Workflows without taking anything down.',
+    ],
+    color: 'tertiary',
+  },
+  {
+    id: 'kion',
+    year: 2020,
+    short: 'Kion',
+    title: 'GCP Software Engineer',
+    where: 'Kion, September 2020 to July 2022',
+    points: [
+      'Built Google Cloud support for a cloud governance product from scratch, and owned it from design through customer issues.',
+      'Shipped full-stack features in Go and Angular.',
+    ],
+    color: 'accent',
+  },
 ];
 
-/** Highlights shown before the rest fold away. */
-const visibleHighlights = 3;
-
-const jobs = employers.flatMap((employer) => employer.roles.map((role) => ({ employer, role })));
-
-function Highlights({ items }: { items: string[] }) {
-  return (
-    <ul>
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-}
+const fields = [
+  ['Languages', 'Go, TypeScript, JavaScript, Python, SQL'],
+  ['Cloud', 'Google Cloud, Terraform, PagerDuty'],
+  ['Data and workflows', 'Temporal, PostgreSQL, Kafka, OpenSearch'],
+  ['Front end', 'React, Angular, web components'],
+  ['AI tooling', 'Claude Code, custom agents and skills'],
+  ['School', 'Luther College, Data Science, Computer Science minor, 2015 to 2019'],
+];
 
 export function About() {
   return (
-    <>
-      <nav className="subnav" aria-label="On this page">
-        {sections.map(({ id, label, role }) => (
-          <a key={id} className={`sf-pill ${role}`} href={`#${id}`}>
-            {label}
+    <Frame className="full-height" heading="About" sidebar={<SiteNav current="/about/" />}>
+      <section className="prose">
+        <p>
+          I've been at FORM since 2022. I joined as an engineer, became technical lead for the image recognition
+          platform, and since April 2026 I've led the team that owns it. There are six engineers on the team now, up
+          from three, and I still build alongside them.
+        </p>
+        <p>
+          I'd rather hand someone a whole system to own than a stack of tickets. New people on the team ship to
+          production within their first two weeks.
+        </p>
+        <p>Outside work I'm into genealogy and Star Trek, which explains both of my side projects.</p>
+        <div className="pills">
+          <ExternalLink className="sf-pill sf-role-primary" href="/resume/resume.pdf">
+            Resume (PDF)
+          </ExternalLink>
+          <a className="sf-pill sf-role-tertiary" href="mailto:noah@noahbjohnson.net">
+            Email me
           </a>
-        ))}
-      </nav>
+        </div>
+      </section>
 
-      <Section id="summary" title="Summary">
-        <p>{summary}</p>
-      </Section>
+      <section>
+        <h2>Where I've worked</h2>
+        <div className="jobs">
+          <nav aria-label="Jobs">
+            <ol className="sf-keys">
+              {jobs.map(({ id, year, short, color }) => (
+                <li key={id}>
+                  <span className="sf-keys__number">{year}</span>
+                  <a className={`sf-pill sf-role-${color}`} href={`#${id}`}>
+                    {short}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <div className="jobs__list">
+            {jobs.map(({ id, title, where, intro, points, color }) => (
+              <article className={`sf-wall__panel wall-${color}`} id={id} key={id}>
+                <div>
+                  <h3>{title}</h3>
+                  <p className="where">{where}</p>
+                </div>
+                {intro && <p>{intro}</p>}
+                <ul>
+                  {points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <Section id="experience" title="Experience">
-        <SfTabs label="Roles" orientation="horizontal">
-          {jobs.map(({ employer, role }) => (
-            <SfTab key={role.title}>
-              {employer.name} · {role.title}
-            </SfTab>
+      <section>
+        <h2>What I work with</h2>
+        <dl className="sf-fields">
+          {fields.map(([name, value]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
           ))}
-          {jobs.map(({ employer, role }) => {
-            const more = role.highlights.slice(visibleHighlights);
-            return (
-              <SfTabPanel key={role.title}>
-                <article className="card">
-                  <h3>{role.title}</h3>
-                  <p className="meta">
-                    <ExternalLink href={employer.url}>{employer.name}</ExternalLink> · {role.dates}
-                  </p>
-                  <Highlights items={role.highlights.slice(0, visibleHighlights)} />
-                  {more.length > 0 && (
-                    <details>
-                      <summary>{more.length} more</summary>
-                      <Highlights items={more} />
-                    </details>
-                  )}
-                </article>
-              </SfTabPanel>
-            );
-          })}
-        </SfTabs>
-      </Section>
-
-      <Section id="skills" title="Skills">
-        <SkillsConsole />
-      </Section>
-
-      <Section id="open-source" title="Open Source">
-        <article className="card">
-          <h3>
-            <ExternalLink href="https://github.com/genealogix/glx">Genealogix (GLX)</ExternalLink>
-          </h3>
-          <p className="meta">Creator and lead maintainer</p>
-          <p>
-            An open standard and Go CLI for collaborative, Git-native genealogy archives, designed to succeed GEDCOM:
-            YAML records validated by JSON Schema, GEDCOM import and export, search, citations and a local viewer.
-            Apache 2.0.
-          </p>
-        </article>
-      </Section>
-
-      <Section id="education" title="Education">
-        <article className="card">
-          <h3>Luther College</h3>
-          <p>Data Science, Computer Science minor · 2015 to 2019</p>
-        </article>
-      </Section>
-    </>
+        </dl>
+      </section>
+    </Frame>
   );
 }
