@@ -46,17 +46,6 @@ function Intro() {
           I'm calm in an incident, opinionated about architecture, and comfortable juggling ten things without dropping
           one. I'm as at home in a large multi-tenant cloud deployment as I am in an offline-first PWA.
         </p>
-        <div className="pills">
-          <ExternalLink className="sf-pill sf-role-primary" href="/resume/resume.pdf">
-            Resume (PDF)
-          </ExternalLink>
-          <a className="sf-pill sf-role-secondary" href="/about/">
-            More about me
-          </a>
-          <a className="sf-pill sf-role-tertiary" href="mailto:noah@noahbjohnson.net">
-            Email me
-          </a>
-        </div>
       </div>
       <div className="record">
         <img src="/avatar.webp" alt="Illustrated portrait of Noah B. Johnson" width="104" height="104" />
