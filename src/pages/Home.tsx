@@ -44,8 +44,9 @@ function Intro() {
           <span className="unbroken">high-velocity</span> teams.
         </p>
         <p>
-          I'm calm in an incident, opinionated about architecture, and comfortable juggling ten things without dropping
-          one. I'm as at home in a large multi-tenant cloud deployment as I am in an offline-first PWA.
+          I build systems that have to hold up under real traffic, and I lead the team that keeps them running. I'm calm
+          in an incident, opinionated about architecture, and comfortable juggling ten things without dropping one. I'm
+          as at home in a large multi-tenant cloud deployment as I am in an offline-first PWA.
         </p>
       </div>
       <div className="record">

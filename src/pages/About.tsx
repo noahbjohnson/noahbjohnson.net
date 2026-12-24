@@ -58,7 +58,7 @@ const jobs: Job[] = [
     where: 'Kion, September 2020 to July 2022',
     points: [
       'Built Google Cloud support for a cloud governance product from scratch, and owned it from design through customer issues.',
-      'Shipped full-stack features in Go and Angular.',
+      'Shipped full-stack features in Go.',
     ],
     color: 'accent',
   },
