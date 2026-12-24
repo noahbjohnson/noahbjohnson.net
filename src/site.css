@@ -126,6 +126,11 @@ a:not([class]):focus-visible {
   text-wrap: balance;
 }
 
+/* Hyphenated words that should not split across lines. */
+.unbroken {
+  white-space: nowrap;
+}
+
 .record {
   display: grid;
   gap: 0.9rem;
