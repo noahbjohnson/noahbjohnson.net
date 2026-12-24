@@ -2,18 +2,18 @@ import { ExternalLink, Frame, SiteNav } from '../Frame';
 
 const stories = [
   {
-    heading: 'Moving image recognition to Temporal',
-    text: 'My team moved our image pipeline onto Temporal in 2026. It handles about 25 million images a month, and a typical one now takes about 10 seconds, half what it used to.',
+    heading: 'Image recognition at high volume',
+    text: "My team and I build and run FORM's image recognition pipeline, which handles about 25 million images a month. It ties ML and AI models into the business systems that depend on them, and its external API is built to take 100x traffic spikes. It also manages priority and fairness, so urgent work goes first and everyone else still gets a turn.",
     color: 'secondary',
   },
   {
-    heading: 'An API built for traffic spikes',
-    text: "I designed FORM's external image recognition API and led the build. Traffic can jump 100x, so we worked with Google Cloud's engineers to check that it would hold up.",
+    heading: 'Critical migrations with no downtime',
+    text: "Some systems can't go offline while you replace them. My team moved our image pipeline onto Temporal and cut processing time in half. I moved FORM's reporting app from NoSQL to Postgres without losing any data. Both happened with no downtime.",
     color: 'tertiary',
   },
   {
-    heading: 'A database move with no downtime',
-    text: "I moved FORM's reporting app from NoSQL to Postgres. We lost no data and never took it offline, not even for a maintenance window.",
+    heading: "Using AI to protect a team's time",
+    text: "I use AI heavily to get work ready before it reaches my team, with proofs of concept, first versions and tooling. That keeps their time for the work that needs them. I also built the shared Claude Code setup we all use, and it's how the team builds by default now.",
     color: 'accent',
   },
 ];
@@ -39,11 +39,10 @@ function Intro() {
   return (
     <div className="intro">
       <div>
-        <p className="opening">I lead an engineering team, and I still build things.</p>
+        <p className="opening">I lead an engineering team, and I still build a lot.</p>
         <p>
-          I run the image recognition platform team at FORM. I was an engineer on that platform first, and I built a lot
-          of what the team now looks after. On my own time I make open source software, mostly for genealogy and for
-          fun.
+          I'm a player-coach at FORM. I lead the team that owns the image recognition platform, and I'm still one of the
+          engineers building it. On my own time I make open source software.
         </p>
         <div className="pills">
           <ExternalLink className="sf-pill sf-role-primary" href="/resume/resume.pdf">

@@ -23,6 +23,7 @@ const jobs: Job[] = [
     points: [
       'Led the team through the move to Temporal, which cut processing time in half.',
       "Brought Trax's image recognition into our platform when the two companies merged.",
+      'Built the shared Claude Code setup the team works in.',
     ],
     color: 'primary',
   },
@@ -81,17 +82,13 @@ export function About() {
     <Frame className="full-height" heading="About" sidebar={<SiteNav current="/about/" />}>
       <section className="prose">
         <p>
-          I've been at FORM since 2022. I started as an engineer, became technical lead for the image recognition
+          I've been at FORM since 2022. I joined as an engineer, became technical lead for the image recognition
           platform, and since April 2026 I've led the team that owns it. There are six engineers on the team now, up
-          from three.
+          from three, and I still build alongside them.
         </p>
         <p>
-          I'd rather hand someone a whole system to own than a stack of tickets, and then protect the time they need to
-          do it well. New people on the team ship to production within their first two weeks.
-        </p>
-        <p>
-          We build a lot with AI coding agents. I put together the shared Claude Code setup my team uses, and it's how
-          we work by default now.
+          I'd rather hand someone a whole system to own than a stack of tickets. New people on the team ship to
+          production within their first two weeks.
         </p>
         <p>Outside work I'm into genealogy and Star Trek, which explains both of my side projects.</p>
         <div className="pills">
