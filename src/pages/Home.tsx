@@ -13,7 +13,7 @@ const stories = [
   },
   {
     heading: 'High-velocity agentic engineering',
-    text: "I use AI heavily to get work ready before it reaches my team, with proofs of concept, first versions and tooling. That keeps their time for the work that needs them. I also built the shared Claude Code setup we all use, and it's how the team builds by default now.",
+    text: 'I use AI agents to take high-impact projects from idea to working product myself. The latest, internal data integration tooling, should save our services teams thousands of hours. I also built the agentic harness my whole team now builds with by default.',
     color: 'accent',
   },
 ];
