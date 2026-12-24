@@ -39,7 +39,7 @@ function Intro() {
   return (
     <div className="intro">
       <div>
-        <p className="opening">I lead an engineering team, and I still build a lot.</p>
+        <p className="opening">Player-coach for high-volume systems.</p>
         <p>
           I'm calm in an incident, opinionated about architecture, and usually juggling ten things without dropping one.
         </p>
