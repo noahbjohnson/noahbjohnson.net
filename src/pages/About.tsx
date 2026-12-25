@@ -76,6 +76,7 @@ export function About() {
   return (
     <>
       <section className="prose">
+        <h2>About me</h2>
         <p>
           I care about simple designs, code the next person can follow, and leaving a system easier to run than I found
           it. I work with smart people, and my job is to clear the blockers and let them be smart. I'd rather give an
