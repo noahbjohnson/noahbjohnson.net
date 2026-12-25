@@ -6,21 +6,53 @@ import { useScrollKeys } from './useScrollKeys';
  * in full before any script runs.
  */
 
-function Bar({ position, heading }: { position: 'header' | 'footer'; heading?: string }) {
+/** Makes the heading a button that opens and closes the frame. */
+interface Toggle {
+  open: boolean;
+  /** The id of what it shows and hides. */
+  controls: string;
+  onToggle: () => void;
+}
+
+function Bar({
+  position,
+  heading,
+  toggle,
+}: {
+  position: 'header' | 'footer';
+  heading?: string;
+  toggle?: Toggle;
+}) {
   return (
     <div className={`sf-frame__${position} sf-bar`}>
       <span className="sf-bar__segment" />
-      {heading && <h1 className="sf-bar__title">{heading}</h1>}
+      {heading && (
+        <h1 className="sf-bar__title">
+          {toggle ? (
+            <button
+              className="sf-bar__toggle"
+              type="button"
+              aria-expanded={toggle.open}
+              aria-controls={toggle.controls}
+              onClick={toggle.onToggle}
+            >
+              {heading}
+            </button>
+          ) : (
+            heading
+          )}
+        </h1>
+      )}
       <span className="sf-bar__cap" />
     </div>
   );
 }
 
-function Layout({ heading, sidebar, children }: { heading?: string; sidebar?: ReactNode; children: ReactNode }) {
+function Layout({ heading, toggle, sidebar, children }: FrameProps) {
   return (
     <div className="sf-frame__layout">
       <div className="sf-frame__elbow sf-frame__elbow--top" />
-      <Bar position="header" heading={heading} />
+      <Bar position="header" heading={heading} toggle={toggle} />
       {sidebar ?? (
         <div className="sf-frame__sidebar" aria-hidden="true">
           <span className="sf-block sf-frame__spacer sf-role-muted" />
@@ -35,6 +67,7 @@ function Layout({ heading, sidebar, children }: { heading?: string; sidebar?: Re
 
 interface FrameProps {
   heading?: string;
+  toggle?: Toggle;
   /** The side arm. Without one it is a plain block of color. */
   sidebar?: ReactNode;
   children: ReactNode;
