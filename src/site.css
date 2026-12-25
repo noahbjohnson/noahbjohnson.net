@@ -32,19 +32,11 @@ body {
   padding-block-end: 1.5rem;
 }
 
-/* Open, the page links stay near the top of the side arm and the Intro button fills the rest. */
+/* Open, the page links stay near the top of the side arm, however tall it is. */
 @container sf-frame (inline-size >= 36rem) {
   .upper:not(.sf-frame--collapsed) .sf-frame__sidebar > nav > a {
     flex: 0 0 var(--link-height, 5rem);
   }
-
-  .upper:not(.sf-frame--collapsed) .sf-frame__toggle {
-    flex-grow: 1;
-  }
-}
-
-.sf-frame__toggle {
-  background: var(--sf-color-muted);
 }
 
 /*
@@ -362,9 +354,13 @@ a:not([class]):focus-visible {
   }
 }
 
-/* Without scripts the intro stays open, so its button has nothing to do. */
+/* Without scripts the intro stays open, so the name is only a heading. */
 @media (scripting: none) {
-  .sf-frame__toggle {
-    visibility: hidden;
+  .sf-bar__toggle {
+    pointer-events: none;
+  }
+
+  .sf-bar__toggle::before {
+    display: none;
   }
 }
